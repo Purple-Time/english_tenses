@@ -39,7 +39,7 @@ def perfect_maker(data):
             slow_print(f"Is there anything we need to do before we add 'have + v3'({v3})?")
             slow_print(f"1. Remove '{v3}' from the sentence")
             slow_print(f"2. Keep '{v3}' in the sentence and make the '{be_form}' in front of it the new main verb")
-            question_2 = slow_input(f"3. Keep everthing the same and add 'have + {v3}' at the end")
+            question_2 = slow_input(f"3. Keep everything the same and add 'have + {v3}' at the end")
             if question_2 == "1" or question_2 == "2" or question_2 == "3":
                 break
             else:
@@ -96,7 +96,7 @@ def perfect_maker(data):
 
 
         while True:
-            slow_print("Now the sentence looks like this: ")
+
             instruction(f"Now our sentence is\n{sentence.replace("_", verb)}")
             not_done = slow_input("Are we done?\n1. yes\n2. no")
             if not_done == "1" or not_done == "2":
@@ -118,6 +118,5 @@ def perfect_maker(data):
         else:
             slow_print("Not quite...We are done because the subject is not 3rd person singular, so there is no need to change the form of 'have'")
             instruction(sentence.replace("_", verb))
-
         data["verb"] = verb
         return data

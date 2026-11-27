@@ -37,7 +37,7 @@ def continuous_maker(data):
             slow_print(f"Is there anything we need to do before we add 'be + v1({v1}) + ing'?")
             slow_print(f"1. Remove '{v3}' from the sentence")
             slow_print(f"2. Keep '{v3}' in the sentence and make the '{be_form}' in front of it the new main verb")
-            question_2 = slow_input(f"3. Keep everthing the same and add 'have + {v3}' at the end")
+            question_2 = slow_input(f"3. Keep everything the same and add 'have + {v3}' at the end")
             if question_2 == "1" or question_2 == "2" or question_2 == "3":
                 break
             else:
