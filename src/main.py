@@ -3,6 +3,7 @@ from passive_maker import passive_maker
 from perfect_maker import perfect_maker
 from continuous_maker import continuous_maker
 from perfect_continuous_maker import perfect_continuous_maker
+from past_maker import past_maker
 
 
 testing = False
@@ -34,4 +35,14 @@ else:
     elif data["perfect_continuous"] == "perfect continuous":
         data = perfect_continuous_maker(data)
 
+
     print(data)
+
+    if data["past_present_future"] == "past":
+        data = past_maker(data)
+
+    if data["past_present_future"] == "present":
+        pass
+
+    if data["past_present_future"] == "future":
+        pass

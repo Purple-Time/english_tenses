@@ -72,6 +72,7 @@ def sentence_data():
         "past_present_future": ppf,
         "person_123": None,
         "singular_plural": None,
-        "be_form": None
+        "be_form": None,
+        "have_form": None
     }
     return sentence_data_dict

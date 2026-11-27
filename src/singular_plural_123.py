@@ -31,11 +31,14 @@ def singular_plural_123(subject, data):
 
     if data["person_123"] == "1st person" and data["singular_plural"] == "singular":
         data["be_form"] = "am"
+        data["have_form"] = "have"
 
     elif data["person_123"] == "3rd person" and data["singular_plural"] == "singular":
         data["be_form"] = "is"
+        data["have_form"] = "has"
 
     else:
         data["be_form"] = "are"
+        data["have_form"] = "have"
 
     return data

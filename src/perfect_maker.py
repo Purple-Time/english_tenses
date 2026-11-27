@@ -75,12 +75,12 @@ def perfect_maker(data):
         if person_123 == "3rd person" and singular_plural == "singular" and not_done == "2":
             slow_print("That's right! We still need to change 'have' to 'has' because has must be used with 3rd person singular subjects")
             slow_print("have --> has")
-            verb = f"has been {v3}"
+            verb = f"{data["have_form"]} been {v3}"
             heading(sentence.replace("_", verb))
         elif person_123 == "3rd person" and singular_plural == "singular" and not_done == "1":
             slow_print("Not quite...We still need to change 'have' to 'has' because 'has' must be used with 3rd person singular subjects")
             slow_print("have --> has")
-            verb = f"has been {v3}"
+            verb = f"{data["have_form"]} been {v3}"
             heading(sentence.replace("_", verb))
         elif not_done == "1":
             slow_print(f"Yes! We are done as there is no need to change 'have' to 'has' when the sentence is {person_123} {singular_plural}")
@@ -106,11 +106,11 @@ def perfect_maker(data):
 
         if data["be_form"] == "is" and not_done == "2":
             slow_print("Correct! We still need to change 'have' to 'has' because the subject is 3rd person singular!")
-            verb = f"has {v3}"
+            verb = f"{data["have_form"]} {v3}"
             instruction(f"{sentence.replace("_", f"have {v3}")} --> {sentence.replace("_", verb)}")
         elif data["be_form"] == "is" and not_done == "1":
             slow_print("Not quite...We still need to change 'have' to 'has' because the subject is 3rd person singular!")
-            verb = f"has {v3}"
+            verb = f"{data["have_form"]} {v3}"
             instruction(f"{sentence.replace("_", f"have {v3}")} --> {sentence.replace("_", verb)}")
         elif not_done == "1":
             slow_print("Correct! The subject is not 3rd person singular, so there is no need to change the form of 'have'")
