@@ -60,6 +60,7 @@ def sentence_data():
     if ppf == "3":
         ppf = "future"
         slow_print("Ok, the sentence is future tense!\n")
+
     sentence_data_dict = {
         "sentence": sentence,
         "verb": "_",

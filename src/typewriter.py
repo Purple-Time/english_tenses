@@ -10,4 +10,9 @@ def slow_print(text):
 
 def slow_input(text):
     slow_print(text)
-    return input("> ")
+    answer = input("> ")
+
+    if answer == "!edit":
+        return "EDIT"
+
+    return answer

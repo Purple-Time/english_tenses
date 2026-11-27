@@ -1,7 +1,8 @@
-from optparse import AmbiguousOptionError
 import re
 from formatting import *
 from typewriter import *
+from singular_plural_123 import singular_plural_123
+
 
 
 
@@ -33,9 +34,25 @@ def passive_maker(data):
         instruction("Not quite...We should always focus on active/passive first!")
 
     slow_print(f"Now let's make the sentence into {active_passive} tense")
+
+    # already active
     if active_passive == "active":
         heading("Good news! We started in active tense, so there is nothing to do!")
+        slow_print("However, it will come in handy to know what person the subject is in!")
+        while True:
+            slow_print(f"What is the subject?\nSentence: {sentence.replace('_', '________')}")
+            instruction("Add any adjectives to the subject\nExample: the big brown bear")
+            subject = slow_input("").lower()
+            if subject in sentence:
+                break
+            else:
+                warn("Make sure the spelling matches the subject in your sentence!")
+        slow_print(f"Is the subject({subject}):")
+        data = singular_plural_123(subject, data)
+        data["verb"] = v1
         return data
+
+    # change to passive
     else:
         heading("The first step is to find the subject and object of the sentence!")
         while True:
@@ -129,50 +146,24 @@ def passive_maker(data):
 
         slow_print("The form that 'be' takes is based on whether the subject is 1st, 2nd, or 3rd person\nand whether it is singular or plural")
 
+        slow_print(f"Is the subject({object_temp}) in the sentence({sentence_preview}) in: ")
 
-        while True:
-            slow_print(f"Is the subject({object_temp}) in the sentence({sentence_preview}) in: ")
-            person_123 = slow_input("1. 1st person\n2. 2nd person\n3. 3rd person").lower()
-            if person_123 == "1" or person_123 == "2" or person_123 == "3":
-                break
-            else:
-                warn("Please input 1, 2, or 3!")
-        if person_123 == "1":
-            person_123 = "1st person"
-        elif person_123 == "2":
-            person_123 = "2nd person"
-        elif person_123 == "3":
-            person_123 = "3rd person"
+        data = singular_plural_123(object_temp, data)
 
-        while True:
-            slow_print(f"And is the subject({object_temp}): ")
-            singular_plural = slow_input("1. Singular\n2. Plural").lower()
-            if singular_plural == "1" or singular_plural == "2":
-                break
-            else:
-                warn("Please input 1 or 2!")
-        if singular_plural == "1":
-            singular_plural = "singular"
-        elif singular_plural == "2":
-            singular_plural = "plural"
+        person_123 = data["person_123"]
+        singular_plural = data["singular_plural"]
 
-        if person_123 == "1st person" and singular_plural == "singular":
-            be_form = "am"
-            verb = verb.replace("be", be_form)
 
-        elif person_123 == "3rd person" and singular_plural == "singular":
-            be_form = "is"
-            verb = verb.replace("be", be_form)
-        else:
-            be_form = "are"
-            verb = verb.replace("be", be_form)
+        verb = re.sub(
+            r"\bbe\b",
+            data["be_form"],
+            verb,
+            flags=re.IGNORECASE
+        )
 
         final_passive_sentence = sentence.replace("_", verb)
         slow_print(f"Because {object_temp} is {person_123} {singular_plural} our sentence becomes: ")
         instruction(final_passive_sentence)
         data["verb"] = verb
         data["sentence"] = sentence
-        data["person_123"] = person_123
-        data["singular_plural"] = singular_plural
-        data["be_form"] = be_form
         return data

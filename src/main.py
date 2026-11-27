@@ -33,3 +33,5 @@ else:
 
     elif data["perfect_continuous"] == "perfect continuous":
         data = perfect_continuous_maker(data)
+
+    print(data)
