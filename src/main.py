@@ -1,3 +1,5 @@
+from formatting import *
+from typewriter import *
 from sentence_data import sentence_data
 from passive_maker import passive_maker
 from perfect_maker import perfect_maker
@@ -24,8 +26,7 @@ else:
     # Gathers all of the variables needed for sentence construction as input by the user
     data = passive_maker(data)
     # Makes the sentence into a passive sentence
-    #
-    print(data)
+
     if data["perfect_continuous"] == "perfect":
         data = perfect_maker(data)
 
@@ -36,13 +37,15 @@ else:
         data = perfect_continuous_maker(data)
 
 
-    print(data)
 
     if data["past_present_future"] == "past":
         data = past_maker(data)
 
-    if data["past_present_future"] == "present":
-        pass
+    elif data["past_present_future"] == "present":
+        data = present_maker(data)
 
-    if data["past_present_future"] == "future":
-        pass
+    elif data["past_present_future"] == "future":
+        data = future_maker(data)
+
+    slow_print("And we are done! The final sentence is...\n\n\n\n\n\n\n")
+    heading(data["sentence"].replace("_", data["verb"]))
