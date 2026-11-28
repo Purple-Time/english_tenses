@@ -6,6 +6,8 @@ from perfect_maker import perfect_maker
 from continuous_maker import continuous_maker
 from perfect_continuous_maker import perfect_continuous_maker
 from past_maker import past_maker
+from present_maker import present_maker
+from future_maker import future_maker
 
 
 testing = False
