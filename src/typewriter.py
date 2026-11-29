@@ -1,18 +1,31 @@
-import time
-
+import streamlit as st
 
 
 def slow_print(text):
-    for character in text:
-        print(character, end="", flush=True)
-        time.sleep(0.02)
-    print()
+    st.write(text)
+
 
 def slow_input(text):
-    slow_print(text)
-    answer = input("> ")
+    index = st.session_state["_slow_input_index"]
+    st.session_state["_slow_input_index"] += 1
 
-    if answer == "!edit":
-        return "EDIT"
+    answer_key = f"_slow_answer_{index}"
 
-    return answer
+    # If this question has already been answered, reuse the answer
+    if answer_key in st.session_state:
+        return st.session_state[answer_key]
+
+    # Otherwise, display a form and wait for submission
+    with st.form(key=f"_slow_form_{index}"):
+        st.write(text)
+        answer = st.text_input("Your answer")
+        submitted = st.form_submit_button("Continue")
+
+    if submitted:
+        if answer == "!edit":
+            answer = "EDIT"
+
+        st.session_state[answer_key] = answer
+        return answer
+
+    st.stop()

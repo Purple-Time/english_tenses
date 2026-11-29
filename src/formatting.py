@@ -1,15 +1,13 @@
+import streamlit as st
+
 
 def heading(title):
-    print("\n" + "=" * 50)
-    print(title.center(50))
-    print("=" * 50 + "\n")
+    st.header(title)
+
 
 def instruction(message):
-    print("\n" + "-" * 50)
-    print(message)
-    print("-" * 50)
+    st.info(message)
+
 
 def warn(message):
-    print("\n" + "*" * 50)
-    print(message.center(50))
-    print("*" * 50 + "\n")
+    st.warning(message)

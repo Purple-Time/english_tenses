@@ -12,14 +12,14 @@ def past_maker(data):
 
 
     if data["active_passive"] == "active" and data["perfect_continuous"] == "regular":
-        print(f"{data["sentence"].replace("_", data["verb"])} -->")
+        slow_print(f"{data["sentence"].replace("_", data["verb"])} -->")
         data["verb"] = data["v2"]
-        print(data["sentence"].replace("_", data["verb"]))
+        slow_print(data["sentence"].replace("_", data["verb"]))
         return data
         # She love me --> She loved me.
 
     elif data["singular_plural"] == "plural" or data["person_123"] == "2nd person":
-        print(f"{data["sentence"].replace("_", data["verb"])} -->")
+        slow_print(f"{data["sentence"].replace("_", data["verb"])} -->")
 
         data["verb"] = re.sub(
             rf"\b{re.escape(data["be_form"])}\b",
@@ -35,11 +35,11 @@ def past_maker(data):
             flags=re.IGNORECASE
         )
 
-        print(data["sentence"].replace("_", data["verb"]))
+        slow_print(data["sentence"].replace("_", data["verb"]))
         return data
 
     else:
-        print(f"{data["sentence"].replace("_", data["verb"])} -->")
+        slow_print(f"{data["sentence"].replace("_", data["verb"])} -->")
 
         data["verb"] = re.sub(
             rf"\b{re.escape(data["be_form"])}\b",
@@ -55,5 +55,5 @@ def past_maker(data):
             flags=re.IGNORECASE
         )
 
-        print(data["sentence"].replace("_", data["verb"]))
+        slow_print(data["sentence"].replace("_", data["verb"]))
         return data

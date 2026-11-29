@@ -5,14 +5,14 @@ from typewriter import *
 def sentence_data():
     heading("Hello! Today we will practice using tenses in English!")
     slow_print("What sentence should we use?")
-    sentence = input("(Remove the verb and helping verbs and replace them with an underscore (_)\nExample: She _ her grandparents.\n> ").lower()
+    sentence = slow_input("(Remove the verb and helping verbs and replace them with an underscore (_)\nExample: She _ her grandparents.\n> ").lower()
     sentence = sentence.replace(".", "")
     instruction(f"Your sentence is:\n{sentence.replace('_', '________')}")
     verb = slow_input("What verb should we use?").lower()
     v1 = slow_input(f"Ok let's use {verb}!\nCan you give me the v1 form?").lower()
     v2 = slow_input("what about v2?").lower()
     v3 = slow_input("and v3?").lower()
-    print("\n")
+
     while True:
         ap = slow_input("Now let's decide if we want our sentence to be: \n1. Active\n2. Passive").lower()
         if ap == "1" or ap == "2":
