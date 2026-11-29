@@ -18,9 +18,15 @@ if st.button("Start over"):
 
     st.rerun()
 
+st.write("TEST 1: Main.py is running")
+
 st.session_state["_slow_input_index"] = 0
 
+st.write("TEST 2: About to call sentence_data")
+
 data = sentence_data()
+
+st.write("TEST 3: sentence_data finished")
 # Gathers all of the variables needed for sentence construction as input by the user
 data = passive_maker(data)
 # Makes the sentence into a passive sentence
