@@ -12,8 +12,6 @@ def sentence_data():
     v1 = slow_input(f"Ok let's use {verb}!\nCan you give me the v1 form?").lower()
     v2 = slow_input("what about v2?").lower()
     v3 = slow_input("and v3?").lower()
-    slow_print("Perfect! So the present tense of your sentence will look like this:")
-    instruction(sentence.replace("_", v1))
     print("\n")
     while True:
         ap = slow_input("Now let's decide if we want our sentence to be: \n1. Active\n2. Passive").lower()

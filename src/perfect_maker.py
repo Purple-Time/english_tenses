@@ -1,5 +1,3 @@
-from operator import not_
-
 from formatting import *
 from typewriter import *
 
